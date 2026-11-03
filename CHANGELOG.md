@@ -5,6 +5,58 @@ The skill turns a folder of files into a SmartFolder — a self-describing,
 self-maintaining knowledge layer over your real files. Install and docs:
 [README](README.md) · [Latest release](https://github.com/idea2go2go/smartfolder-skill/releases/latest)
 
+## v6.8.0 — 2026-11-03
+
+Five improvements, led by automating your repetitive work:
+
+- **Automate your repetitive work** (RM-35). Ask your SmartFolder for
+  the same kind of output a second time, this month's expense report,
+  the quarter's reconciliation, a vocabulary list for the next text,
+  and it offers to write the method down. From then on every run
+  follows the same steps and comes out the same way, a run that
+  outlasts a session can be picked up where it stopped, and each run's
+  working files stay apart from your own material. A worked example in
+  the kit shows the shape.
+- **A fast self-check at every session start** (RM-38). Your
+  SmartFolder now checks itself the moment a session begins and tells
+  you in a few words whether anything has fallen behind: a guide older
+  than the files beside it, items waiting to be filed, a monthly update
+  check that is overdue, a document lock file left behind. It takes a
+  fraction of a second, says nothing when all is well, and when
+  something needs attention it offers to catch it up, in one sentence.
+  You choose which checks it runs, each added only with your yes, and
+  every twenty sessions it offers a short review of whether each one
+  still earns its place. Where a SmartFolder already uses the change
+  watcher, the watcher now runs as part of this check, one report
+  instead of two. SmartFolders built by earlier versions are offered
+  the self-check the next time the skill works in them.
+- **Feedback in one click** (RM-39). The occasional usage snapshot, and
+  the write-up of a feature you invented, used to end with "for your
+  review, which you email yourself". They now come with a prefilled
+  email, a prefilled issue on the skill's repository (or a direct post
+  where your session is already signed in to GitHub), or simply the
+  file, with occasional reminders until it has gone. As always, your
+  content is anonymized for the report; nothing is ever sent by your
+  SmartFolder on its own.
+- **Version update checks that work wherever you are** (RM-36). The
+  monthly check for a newer release now says what it needs to
+  establish, the latest published release, and lets your assistant use
+  whatever route works where it runs, while still requiring real
+  evidence of a published release before telling you that you are
+  current.
+- **Guides for older material get their dates** (RM-37). Files named
+  with 1990s dates are now read correctly by the guide generator,
+  numbers that only look like dates are ignored, and years up to ten
+  past today are accepted, a limit each SmartFolder can set.
+
+Under the hood: the upgrade path carries every change to existing
+SmartFolders as targeted edits, never file swaps; the kit README and the
+deposit specification describe the new script and the new exemplar; and
+the release procedure gains a date fixture with the previous generator as
+its failing control, a duty-check fixture, a link check, and a no-package
+fixture proving a SmartFolder reaches the new script from its retained
+kit alone. Workspace tooling, nothing of it in the package.
+
 ## v6.7.0 — 2026-10-18
 
 Four improvements, led by consistent change tracking across Mac and Windows:

@@ -6,6 +6,56 @@ keeps the current version and a one-line what's-new. The repository `CHANGELOG.m
 github.com/idea2go2go/smartfolder-skill carries the same story in plain language for the public
 channel.*
 
+**v6.8.0 — [261103].** A capability release, the first since v6.6.0, framed around the session duty
+check. The kit gains its first new script since it was assembled: `02_Advisory/session_check.py`,
+a read-only check run at every session start, its duties a config list the folder owns — seven
+universal built-ins (`inbox`, `guides`, `paths`, `twins`, `version`, `locks`, `watcher`), reviewed
+one by one for burden, with any other name a reminder printed when due (one whose text begins
+`session:` is the session's own, never offered to the owner), so a flag is one tuple; silent when
+nothing is due (the cost line alone), the owner offered one to three guides behind by name and
+four or more as a count; a baseline with no delivered check recorded is due every session until
+one lands; link targets read URL-decoded and a PC-written backslash as a slash (tolerant reading
+only; no Windows execution of the checker is claimed); lock files more than a day old reported as
+possibly stale, never as something to delete; a 20-run audit offered, never required,
+flaggable to the maintainer; `--list` computes the list and ends by saying that distant surfaces
+are not tested here — the `guides` duty is local, and the close-the-loop pass at session end is
+untouched. The root exemplar models it adopted, the watcher as its `watcher` duty (the
+change-tracking procedure states both startup forms: the checker's line where it is adopted, the
+offer-once form where only the watcher is) and the version check's trigger as its `version` line;
+the growth menu's advisory ladder gains the rung and a row
+above the drift detector; `SKILL.md`'s allocation principle and the kit README name it; the deposit
+spec places it, sanctions its state directory where a hard gate tracks the meta folder, and gives
+the upgrade review the general rule that any menu row the newer kit carries is added and offered
+once, priced (RM-38). What a SmartFolder composes for its owner to send — the invent-freely
+write-up, the feedback email — has routes, written once in the growth menu's *Invent freely*
+paragraph: a prefilled `mailto:` link, a prefilled new-issue link, `gh issue create` where the
+session is already signed in, or the file itself; every link opens with the title and the first
+paragraph, ends with a line to the sender to attach the full write-up, and the file always
+carries the whole text; nothing is sent by the folder's machinery; until it is sent, one reminder
+line in the duty check's list every three days (the `Nd` cadence), ending *(say sent, or drop
+it)*, or the artifact's own log line where the check is not adopted; the baseline's feedback step,
+the feedback-email header, and the
+deposit spec point there (RM-39). The deposited monthly version check states its goal and
+evidence standard — determine the latest published release from current evidence, by whatever
+method this session can use; a tag or a version in source files is not publication; record the
+answer and how it was established — with the latest-release URL the starting point read first,
+one empty read disqualifying the route and never the pass, and the sample log line showing the
+method (RM-36). The guide generator's `parse_dates()` reads two-digit years by the kit's own
+convention (90–99 → 1900s), admits a year between 1900 and today's year plus `MAX_FUTURE_YEARS`
+(shipped at 10, the folder's own) in place of its 05–30 window, and requires a day on six- and
+eight-digit runs, so 1990s material gets its date range and a part number does not read as 2055
+(RM-37). A job a SmartFolder repeats on new inputs gets a species: the **job procedure**, with run
+folders where runs are worth keeping, under the meta folder's `Jobs/` — a new exemplar in the
+Willow Farm fiction with the run folder's resume note inside it, one growth-menu row on the derived
+axis triggered by the owner's second ask, the *run working files* census line in the feedback
+template, and one sentence in every root manual's *Maintenance* section that routes later runs to
+the procedure (RM-35). The upgrade path carries every one of these to existing folders as targeted
+edits, never file swaps, and its v6.7.0 flags summary now names the out-of-band delivery exception
+(the RC2 review's `P3-01`). Release procedure, workspace-side: the kit-consistency check reads the
+third script's verbs; a paired date fixture with the v6.7.0 generator as its failing control, a
+duty-check fixture, and a link check join the pre-ship checks; the no-package fixture deferred
+since v6.6.0 ran.
+
 **v6.7.0 — [261014].** Four repairs, three of them putting a rule where the decision is actually
 made. The integrity scripts' manifests are OS-independent: both scripts write every manifest key
 with `/` and normalize `\` on load, so a baseline written on one OS reads correctly on the other
@@ -21,9 +71,10 @@ the re-snapshot, proposing each freeze — by hand where no script runs, never i
 and rule 3 of the convention, the master's threshold slot, the sidecar, the growth menu, and the
 kit README say so; no register file, nothing written twice (RM-33). The session-flags register's
 rules rewritten plainly: a session reads every Pending flag at session start and delivers only the
-ones addressed to whoever is present; delivery means the headline is in the session's final
-answer, a mid-turn mention does not count, and a firing is recorded only when the final answer
-carried it — on the delivery rule, the recording rule, the no-identity announcement, and the
+ones addressed to whoever is present; an interactive delivery means the headline is in the
+session's final answer, a mid-turn mention does not count, an out-of-band delivery counts when the
+message was sent, and a firing is recorded only when a delivery that counts happened — on the
+delivery rule, the recording rule, the no-identity announcement, and the
 feedback-milestone offer in the deposited baseline and the deposit spec; once per session, every
 session, until resolved; the stamp alone means the headline was given; the uncomputable *detected
 miss* sentence removed; retrieval stays prose and the root manual is unchanged (RM-32, absorbing

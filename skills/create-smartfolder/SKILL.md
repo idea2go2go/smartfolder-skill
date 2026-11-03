@@ -6,22 +6,22 @@ description: "Turn a folder hierarchy into a SmartFolder — a tiered navigation
 <!--
   ============================================================
   SmartFolder Skill — a skill for building SmartFolders.
-  Version: v6.7.0 — last changed [261014].
-  v6.7.0: four repairs, three of them putting a rule where the
-  decision is actually made. The integrity scripts' manifests
-  are OS-independent — every key written with "/" and healed
-  on load, every watcher check stamps last_check, Windows
-  cruft ignored (RM-34); the filing pass gains a thread sweep
-  — a read-only `threads` mode in filing_integrity.py computes
-  the live-thread list from the masters each pass and marks
-  the quiet ones, run last, after every merge (RM-33); the
-  flags register's rules say plainly that a session reads
-  every Pending flag at session start and that delivery means
-  the headline is in the final answer — on the no-identity
-  announcement and the feedback-milestone offer too (RM-32);
-  and the write-forward rule gains its disposition test and
-  its short name, State Forward — history of the subject is
-  kept, a superseded draft of the record comes out (RM-31).
+  Version: v6.8.0 — last changed [261103].
+  v6.8.0: a SmartFolder now checks its own session duties. A
+  read-only session_check.py joins the kit's advisory tier —
+  its duties a config list the folder owns, silent when nothing
+  is due, a review offered every 20 runs; the root exemplar
+  runs it at session start, the growth menu and the kit README
+  carry the rung (RM-38). What a SmartFolder composes for its
+  owner to send has routes — a prefilled email, a prefilled
+  issue, gh where signed in, or the file; never sent by the
+  folder's machinery; a dated reminder until it goes (RM-39).
+  The monthly version check states its goal and evidence
+  standard and leaves the method to the session (RM-36). The
+  guide generator reads 1990s dates and admits years to a named
+  horizon (RM-37). A job a SmartFolder repeats gets a written
+  procedure, plus run folders where runs are worth keeping —
+  a new exemplar and one root-manual sentence (RM-35).
   Full version history: references/VERSION_HISTORY.md (in this
   package; read on demand, never deposited) and CHANGELOG.md
   at github.com/idea2go2go/smartfolder-skill.
@@ -45,7 +45,7 @@ description: "Turn a folder hierarchy into a SmartFolder — a tiered navigation
   ============================================================
 -->
 
-# SmartFolder Skill (v6.7.0)
+# SmartFolder Skill (v6.8.0)
 
 Turn the target folder into a **SmartFolder**: a self-maintaining navigation-and-knowledge layer
 over the real files, so the user, other people, and future Claude sessions can operate in it with
@@ -272,8 +272,9 @@ Phase-1 exploration, and by asking (AskUserQuestion works well here). The dials:
 - **Spend the derived-layer budget where the dominant question lives.** Navigation-heavy → rich
   `_README.md` coverage. Wisdom-heavy → syntheses (and perhaps a one-page hub). Status-heavy →
   boards, decision logs, indexes, sidecars.
-- **Control machinery scales with write-traffic × writer count:** none → a casual tripwire →
-  intake discipline with locks and hard integrity gates. Never more than the traffic justifies.
+- **Control machinery scales with write-traffic × writer count:** none → a read-only session duty
+  check → a casual tripwire → intake discipline with locks and hard integrity gates. Never more
+  than the traffic justifies.
 - **File-map richness:** enumerate files only where names can't speak for themselves, and scale
   enumeration down as change velocity rises — a good renaming pass and a file map are substitutes;
   in a fast-moving folder, annotate and route rather than list.
@@ -314,10 +315,10 @@ whether it resembles an example.
 
 ## The companion kit (bundled — `assets/kit/`)
 
-Working artifacts drawn from the three precedents ship with this skill: the integrity and
-change-tracking scripts, a guide generator, an inbox workflow and lock file, a drift-disposition
-matrix, and growth menu / owner letter / owner guide / status board /
-decision log / review queue / operations hub / synthesis / guide / sidecar exemplars. Integrity
+Working artifacts drawn from the three precedents ship with this skill: the integrity,
+change-tracking, and session duty scripts, a guide generator, an inbox workflow and lock file, a
+drift-disposition matrix, and growth menu / owner letter / owner guide / job procedure / status
+board / decision log / review queue / operations hub / synthesis / guide / sidecar exemplars. Integrity
 machinery comes in **three species** — the advisory tripwire (offers), the hard gate (blocks), and
 the generator's content-hash markers (protect generated guides from regeneration) — and the matrix
 is the hard gate's companion reference, not a rung the advisory tier is climbing toward. **Start from
@@ -428,8 +429,10 @@ reference does not). The list below is the index, never the spec:
   the **justification** for a rule that applies regardless (strike the claim, keep the rule)? It
   must not fire on legitimate conditionals — dual-profile rules, conditional registers, and
   degraded modes are correct as written.
-- The root's *Session boundaries* section exists, one line per active duty, each pointing at a
-  procedure file that resolves; the deposited `VERSION_BASELINE.md` carries the check procedure,
+- The root's *Session boundaries* section exists, one line per active duty — or, where the session
+  duty check is adopted, the line that runs it and the close-the-loop line, the duties in its list
+  (`session_check.py --list`) — each pointing at a procedure file that resolves; the deposited
+  `VERSION_BASELINE.md` carries the check procedure,
   both URLs, and the `Last checked` stamp — and where the folder runs integrity machinery, the
   baseline is a sanctioned write target.
 - The **maintenance procedures exist and are findable where the recorded profile says** (a

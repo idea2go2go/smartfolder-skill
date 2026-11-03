@@ -1,6 +1,6 @@
 # The SmartFolder Interview: how a SmartFolder gets designed
 
-*Overview of the interview process in the SmartFolder Skill, current with v6.7.0. Written [260903] for walking a newcomer through the concept; brought up to v6.6.0 [260929], confirmed unchanged by v6.7.0, and punctuated to the repository's public style [261018].*
+*Overview of the interview process in the SmartFolder Skill, current with v6.8.0. Written [260903] for walking a newcomer through the concept; brought up to v6.6.0 [260929], confirmed unchanged by v6.7.0, punctuated to the repository's public style [261018], and brought up to v6.8.0 [261103] (one phrase in the allocation principles: the read-only session duty check as the lightest control rung).*
 
 The skill's stance is that a SmartFolder is **designed, not templated**. The interview is the core of the method, not a preamble to it. Only the safety non-negotiables and the invariant tier model are fixed; everything else is decided per folder.
 
@@ -54,7 +54,7 @@ Dial 1 also carries one plain statement rather than an offer. Where the folder i
 - **Wisdom-heavy** → syntheses, and perhaps a one-page hub
 - **Status-heavy** → status boards, decision logs, indexes, per-file summary sidecars
 
-**Control machinery scales with write-traffic × writer count:** none, then a casual tripwire, then intake discipline with locks and hard integrity gates. Never more than the traffic justifies.
+**Control machinery scales with write-traffic × writer count:** none, then a read-only session duty check, then a casual tripwire, then intake discipline with locks and hard integrity gates. Never more than the traffic justifies.
 
 **File-map richness scales down as change velocity rises.** A good renaming pass and a detailed file map are substitutes; in a fast-moving folder, annotate and route rather than enumerate.
 

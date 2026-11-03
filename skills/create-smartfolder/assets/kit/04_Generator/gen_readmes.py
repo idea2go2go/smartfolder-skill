@@ -171,28 +171,47 @@ def is_lowinfo(name):
 
 TERMS = {"winter": 12, "spring": 2, "summer": 6, "fall": 9, "autumn": 9}
 
+# Two-digit years follow the kit's naming convention (SKILL.md; the same expression as
+# filing_integrity.py's threads mode): 90-99 -> 1990s, everything else -> 2000s. A year is
+# admitted between 1900 and today's year plus MAX_FUTURE_YEARS -- the ceiling is what keeps a
+# part number ("Order 5512") from reading as the year 2055. The number is this folder's own to
+# set, like the thresholds above; it moves with the calendar and never needs a release.
+MAX_FUTURE_YEARS = 10
+
+
+def _century(yy):
+    return (1900 if yy >= 90 else 2000) + yy
+
+
+def _year_ok(y):
+    return 1900 <= y <= datetime.date.today().year + MAX_FUTURE_YEARS
+
 
 def parse_dates(name):
+    """(year, month) pairs read from a filename: a two-digit year before a term word, or a
+    YYMM / YYMMDD / YYYYMMDD digit run anywhere in the name -- leading position is not required,
+    so `Memo 950312.pdf` reads as 1995-03. Six- and eight-digit runs must carry a day 1-31
+    (`101234` is not a date); YYMM has no day and keeps its month check only."""
     out = set()
     low = name.lower()
     for m in re.finditer(r"(\d{2})\s*(winter|spring|summer|fall|autumn)", low):
-        yy = int(m.group(1))
-        if 5 <= yy <= 30:
-            out.add((2000 + yy, TERMS[m.group(2)]))
+        y = _century(int(m.group(1)))
+        if _year_ok(y):
+            out.add((y, TERMS[m.group(2)]))
     for run in re.findall(r"\d{4,8}", name):
         n = len(run)
         if n == 8:
-            y, mo = int(run[0:4]), int(run[4:6])
-            if 2000 <= y <= 2035 and 1 <= mo <= 12:
+            y, mo, dd = int(run[0:4]), int(run[4:6]), int(run[6:8])
+            if _year_ok(y) and 1 <= mo <= 12 and 1 <= dd <= 31:
                 out.add((y, mo))
         elif n == 6:
-            yy, mo = int(run[0:2]), int(run[2:4])
-            if 5 <= yy <= 30 and 1 <= mo <= 12:
-                out.add((2000 + yy, mo))
+            y, mo, dd = _century(int(run[0:2])), int(run[2:4]), int(run[4:6])
+            if _year_ok(y) and 1 <= mo <= 12 and 1 <= dd <= 31:
+                out.add((y, mo))
         elif n == 4:
-            yy, mo = int(run[0:2]), int(run[2:4])
-            if 5 <= yy <= 30 and 1 <= mo <= 12:
-                out.add((2000 + yy, mo))
+            y, mo = _century(int(run[0:2])), int(run[2:4])
+            if _year_ok(y) and 1 <= mo <= 12:
+                out.add((y, mo))
     return out
 
 

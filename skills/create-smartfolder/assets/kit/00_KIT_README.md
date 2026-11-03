@@ -3,9 +3,9 @@
 
 **What this is.** Working artifacts whose shapes and discipline come from three live SmartFolders
 (the prompt's three precedents), assembled [260706], extended [260728] (v6.2.0), [260804]
-(v6.3.0), [260813] (v6.4.0), [260815] (v6.5.0), [260826] (v6.6.0), and [261014] (v6.7.0). The three Python
-scripts (see the table below) are working code; the sample configuration and the example content in
-their docstrings are invented. Every markdown
+(v6.3.0), [260813] (v6.4.0), [260815] (v6.5.0), [260826] (v6.6.0), [261014] (v6.7.0), and [261103]
+(v6.8.0). The four Python scripts (see the table below) are working code; the sample configuration
+and the example content in their docstrings are invented. Every markdown
 exemplar is **fictionalized** — real shapes and discipline, invented content — so the kit is safe to
 share.
 
@@ -51,6 +51,8 @@ blessed where a manifest runs).
 | `01_Universal/Example_Feedback_Email.md` | The developer-feedback draft: an anonymized, statistics-heavy usage email composed **only on the owner's acceptance** — offered at build close-out and on the milestone schedule the deposited `VERSION_BASELINE.md` carries — for the owner to review and send | Always in the kit; a folder's own draft exists only after an accepted offer (nothing is ever composed unasked or sent by the skill) |
 | `01_Universal/Example_Owner_Letter.md` | Warm one-page ask-first note before touching an owner's files (models the PDF letter shape) | The folder holds files of an owner not driving the build — at build time, or later via the growth menu |
 | `01_Universal/Example_Owner_Guide.md` | The welcome counterpart: a "your records, made answerable" root introduction handed to the owner after the build (models the PDF guide shape) | A non-technical owner will use the folder; deliver as a polished PDF at the root |
+| `01_Universal/Example_Job_Procedure.md` | A job procedure: the written method for a job the folder repeats on new inputs, with the run folder's resume note modelled inside it; lives under the meta folder's `Jobs/`, outputs filed with the content, run folders working material | The owner asks for the same kind of output a second time and the job takes several steps whose in-between results matter — never on the first run |
+| `02_Advisory/session_check.py` | Read-only session duty check: the duties a config list the folder owns, each on its own cadence, silent when nothing is due, a review offered every 20 runs; runs the watcher as one duty where a manifest exists | Any folder whose duties are worth testing at session start; the lightest advisory form, for a single writer who files directly |
 | `02_Advisory/smartfolder_watch.py` | Non-blocking change tripwire (size/mtime/hash hybrid) | Humans edit files directly; advisory posture |
 | `02_Advisory/Change_Tracking_Procedure.md` | The tripwire's behavioral procedure (daily stamp, 4-option offer) | Same as above |
 | `02_Advisory/Example_manifest_rows.tsv` | Baseline manifest format the watcher reads/writes | Same as above |
@@ -69,7 +71,9 @@ blessed where a manifest runs).
 ## Escalation logic, in one line each
 
 - **No integrity machinery:** one user, changes flow through AI sessions → as-of dates are protection enough.
-- **The advisory tier (02):** humans edit directly but stakes are personal → a tripwire that *offers*.
+- **The advisory tier (02):** humans edit directly but stakes are personal → a tripwire that *offers*;
+  its lightest form a read-only session duty check with no manifest, the watcher above it where
+  direct edits need catching.
 - **The operational tier (03):** several writers, live workstream, shared indexes → intake discipline,
   a lock, and a scan that *gates* filing passes (while the daily session-scan stays non-blocking).
 

@@ -35,7 +35,7 @@ approves, implement it.** But never build unprompted, and never pitch in the abs
    Repeated pitching is proposal fatigue — the recurring form of over-machinery.
 
 **On the implementation pointers.** They name artifacts in the **retained kit** — the complete,
-byte-for-byte copy of the SmartFolder Skill kit (**v6.7.0**) deposited in this folder's meta
+byte-for-byte copy of the SmartFolder Skill kit (**v6.8.0**) deposited in this folder's meta
 home as the stable-named `Kit/` subtree. **Every "Build from" path below resolves under that
 subtree** (`Kit/01_Universal/…`, `Kit/03_Operational/…`), directly readable — no package, no
 installed skill, no network, no unpacking. The retained kit is an immutable reference: open an
@@ -72,6 +72,7 @@ first, rewritten at chapter boundaries rather than patched.
 | **Owner welcome guide** ("your records, made answerable") | A non-technical owner never learning what their folder can now do | A non-technical owner uses the folder — at handoff, or when one is invited in later | `01_Universal/Example_Owner_Guide.md`; deliver as a polished PDF at the root | |
 | **Session flags** (person-addressed register) | Cross-session asks and tells getting lost, manually re-raised, or bloating the root file | Several people use the folder and someone who won't be present until a future session needs to be told or asked something — *collaborative folders only; a single-writer folder is never shown this row* | `03_Operational/Example_SESSION_FLAGS.md` — the register holds all content and state; the root file carries only the trigger, and delivery wires to wherever the folder's session boundaries live | |
 | **Thread master + digest pair** | Reading N fragment files in order to understand one conversation — and conversations re-fragmenting after every one-off merge | The folder is fed by a recurring capture path — a connector sweep, a scheduled export, a person forwarding emails as they land — and one exchange has already produced more than one file. *Capture-fed folders only; a folder with no recurring intake is never shown this row* | `03_Operational/Example_Thread_Master.md` + `Example_Thread_Master_Summary.md` — **a pair, ship both**. The producer's one duty: capture notes carrying thread content state the source-system id(s) and subject line(s) in their header (the join keys). Adopting it touches five machineries, consciously: the live-file rule (introduced here if the folder lacks it), write-forward (the master is declared raw tier; its sidecar carries write-forward), a hard integrity gate (every append is a legitimate CHANGED — needs `bless-file` or equivalent), never-delete (the absorbed-fragment ledger), and the filing pass (its last filing step runs the integrity script's `threads` check — live masters listed quietest first, the ones past the silence threshold marked for a proposed freeze; by hand where no script runs) | |
+| **Job procedure** (+ run folders where runs are worth keeping) | Re-inventing a repeated job's method each run; a run lost at a session break; working files mixed in with content | The owner asks for the same kind of output a second time — an earlier run's output exists, or they say it will recur — the job takes several steps whose in-between results matter, and no other row covers it. Never on the first run | `01_Universal/Example_Job_Procedure.md` — the procedure, with the run folder's resume note inside it; lives under the meta folder in `Jobs/`, outputs filed with the content, run folders working material by rule | |
 
 ## Axis 2 — control machinery
 
@@ -80,12 +81,15 @@ above a folder's needs trains people to ignore the system.
 
 - **No machinery:** one writer, changes flow through AI sessions → as-of dates are protection
   enough.
-- **Advisory:** humans edit directly but the stakes are personal → a tripwire that *offers*.
+- **Advisory:** humans edit directly but the stakes are personal → a tripwire that *offers* — its
+  lightest form a read-only session duty check and no manifest; the watcher above it where direct
+  edits need catching.
 - **Operational:** several writers, live workstream, shared indexes → intake discipline, a lock,
   and a scan that *gates* filing passes.
 
 | Machinery | What it does | Warranted when… | Build from | Adopted? |
 |---|---|---|---|---|
+| **Session duty check** | Read-only, at session start: the duties the root manual's boundaries section used to list one by one, each on its own cadence, each priced when offered; silent when nothing is due; the list is the script's own config (`session_check.py --list`); a review offered every 20 runs | A prose-listed duty was found missed — a guide behind its folder, a monthly check a month late, an artifact composed and never sent; the lightest advisory form, for a single writer who files directly | `02_Advisory/session_check.py` | |
 | **Drift detector + manifest** | Non-blocking tripwire: hashes tracked files against a baseline and reports files added, changed, moved, or removed outside the sanctioned path | Humans edit files directly and you want to *know*, not to *block* | `02_Advisory/smartfolder_watch.py`, `Change_Tracking_Procedure.md`, `Example_manifest_rows.tsv` | |
 | **Hard integrity gate** | SHA-1 manifest with `snapshot` / `scan` / `session-scan` / `bless-file` modes — drift blocks a filing pass until dispositioned — plus a read-only `threads` mode that lists live thread masters quietest first for the filing pass's freeze sweep | Multiple writers, drift is expensive to repair, and indexes depend on discipline | `03_Operational/filing_integrity.py` + `Example_Drift_Disposition_Matrix.md` | |
 | **Content-hash guide markers** | The third integrity species — protects *generated guides* so a regeneration preserves hand edits instead of overwriting them | A generator emits scaffolding across a large tree that humans then edit | `04_Generator/gen_readmes.py`, `GENERATOR_NOTES.md` | |
@@ -114,14 +118,45 @@ whether it still applies.
 
 **And if what you invented looks generally useful** — a species of surface or machinery that other
 SmartFolders could plausibly want — ask the user, once and casually, whether they'd like to send
-the idea to Paul Hess (paul@hess.club), the developer of the SmartFolder Skill. If yes, offer to
-compose a thorough markdown write-up **for their review, which they email themselves**: what the
-species is and what it removes or protects; the concrete trigger that fired; how it was built and
-how it complies with the shared discipline; which axis it belongs to, with a candidate "offer it
-when…" row; and enough of the design to generalize it without ever seeing this folder. **Describe
-the pattern, never the data** — no file contents, names, paths, or identifying details. Nothing is
-ever sent by the skill or its surfaces, and no response or adoption is promised. If declined, drop
-the offer without record.
+the idea to Paul Hess (paul@hess.club), the developer of the SmartFolder Skill. If yes, compose a
+thorough markdown write-up, saved beside this menu for their review: what the species is and what
+it removes or protects; the concrete trigger that fired; how it was built and how it complies with
+the shared discipline; which axis it belongs to, with a candidate "offer it when…" row; and enough
+of the design to generalize it without ever seeing this folder. **Describe the pattern, never the
+data** — no file contents, names, paths, or identifying details. No response or adoption is
+promised. If declined, drop the offer without record; if composed, log it below.
+
+**Getting it to Paul — the routes.** For this write-up, and for the feedback email the version
+baseline's milestones compose. The goal is to put the text in front of Paul Hess, the skill's
+developer, after you have read the final text; nothing is sent by this folder's machinery. The
+routes, most private first — the session offers the ones it can reach from here:
+
+1. **A prefilled email** — a `mailto:paul@hess.club` link carrying the subject and the first
+   paragraph. Your mail client opens addressed and titled, with the first paragraph; attach or
+   paste the file, and press send. Private.
+2. **A prefilled issue** — a link to a new issue on the skill's repository
+   (`github.com/idea2go2go/smartfolder-skill/issues/new`) carrying the title and the first
+   paragraph. Your browser opens the form titled, with the first paragraph; paste the file's text
+   and submit it, as yourself. Public: anyone can read it.
+3. **`gh issue create`**, only where this session is already signed in to GitHub: the session
+   shows you the final text, you say yes, it posts the file as the issue body and reports the
+   issue's address. Public.
+4. **The file itself**, saved beside this menu (the feedback email: beside the recorded profile),
+   to send however you like.
+
+Every link opens with the title (or subject) and the first paragraph, and ends with one line to
+you, the sender: *Before sending or submitting: attach the full write-up, `<filename>`.* The full
+text always stays in the file, which you attach to the email or paste into the issue. The session
+builds each link with percent-encoding, checks that decoding it gives back the text it put in,
+and presents it as a markdown link. Until the text is sent, one reminder line in the session duty
+check's list (`session_check.py`, this meta folder; cadence `3d`) reminds you every three days,
+from the next session, and ends *(say sent, or drop it)*; where the check is not adopted, the
+artifact's own log line carries *not yet sent* — the feedback-offers log for the email, the log
+below for the write-up. Say *sent* or *drop it* and the line goes.
+
+**Write-ups composed here** *(one line each: date, file, sent or not yet sent)*
+
+*(none yet)*
 
 ## Considered and declined
 
@@ -131,7 +166,7 @@ the offer without record.
 
 ---
 
-*Provenance: adapted from the SmartFolder Skill kit exemplar (v6.7.0), filled in from this
+*Provenance: adapted from the SmartFolder Skill kit exemplar (v6.8.0), filled in from this
 folder's recorded profile as of the date above. Decays when: the skill version this folder is
 measured against changes, or any declined item's trigger fires. To refresh: ask your AI assistant
 to update this.*

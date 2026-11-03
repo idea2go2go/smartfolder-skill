@@ -77,20 +77,19 @@ it asks, and how your answers decide what your SmartFolder becomes.
 them as cluttered plain text — the formatting that makes them fast to scan only appears in a
 Markdown reader, and it changes how usable the folder feels. Recommendations under *More*.
 
-## What's new in v6.7.0
+## What's new in v6.8.0
 
-**Cross-platform teams, and individuals who work from both a Mac and a Windows PC, now have
-changes tracked consistently between the two platforms, despite their different file naming
-and path conventions.** An existing baseline heals itself the next time it is read, so there
-is nothing to redo.
+**Automate your repetitive work.** Ask your SmartFolder for the same kind of output a
+second time and it offers to write the method down, so every later run comes out the same
+way and a run that outlasts a session picks up where it stopped. **And a fast self-check at
+every session start:** your SmartFolder tells you in a few words whether anything has fallen
+behind, a guide older than the files beside it, items waiting to be filed, an update check
+that is overdue, and offers to catch it up. It says nothing when all is well.
 
-Plus: a sweep for quiet threads, so a SmartFolder that keeps email or chat threads as running
-thread files does a better job of keeping active threads alive and inactive ones frozen and
-digested as "historical", with the status free to move back and forth as circumstances
-change; flags placed in output instead of thought stream, so a flag left for a colleague
-arrives in the assistant's actual reply and comes back every session until it is answered;
-and State Forward summaries, which tell you exactly where things stand and then provide
-details and actionable knowledge, instead of a chronology of how you got there.
+Plus: feedback in one click, a prefilled email or a prefilled issue for the occasional usage
+snapshot or an invented-feature write-up, anonymized as always and never sent by the
+SmartFolder itself; version update checks that work wherever you are; and date ranges for
+guides over 1990s material.
 
 [Full notes on the release page.](https://github.com/idea2go2go/smartfolder-skill/releases/latest)
 Every version's story is in [CHANGELOG.md](CHANGELOG.md).

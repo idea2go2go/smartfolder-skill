@@ -35,10 +35,15 @@ delta never fights a convention the folder deliberately holds.
   same month — accepted, not solved.
   **A folder that already carries the check may carry it flawed:** where the deposited procedure
   names the releases *index* as load-bearing, offer to repair it to the current form the exemplar
-  carries — **all five parts, not only the URL**: `/releases/latest` load-bearing; the
-  asymmetric-evidence rule; the in-session-fetch rule (memory, training, or a cached summary is
-  not evidence); both tripwires; and the repeated-failure sentence with its `(warned YYMMDD)`
-  annotation. A partial repair leaves the folder able to conclude "you are current" from recall,
+  carries — **all six parts, not only the URL**: `/releases/latest` read first, as the starting
+  point; the asymmetric-evidence rule; the in-session-evidence rule (memory, training, or a cached
+  summary is not evidence); both tripwires; the repeated-failure sentence with its
+  `(warned YYMMDD)` annotation; and **the goal-based wording (v6.8.0)** — where the deposited
+  check says *one fetch*, admits "current" only from `/releases/latest`, or lets one empty read
+  veto the pass, offer the exemplar's goal bullet, its evidence sentence, and its reworded second
+  tripwire as a **targeted edit of those sentences, never a file swap**: the goal and the evidence
+  standard stated, the method left to the session, the log recording how the answer was
+  established. A partial repair leaves the folder able to conclude "you are current" from recall,
   or to fail silently forever — which is this defect rebuilt one generation later, in the folders
   the retrofit exists to save. A check reading a stale index concludes "you are current" wrongly,
   silently, and indefinitely.
@@ -77,6 +82,42 @@ delta never fights a convention the folder deliberately holds.
   every watcher `check` writes the `last_check` stamp, the root manual's session-start line names
   `check --daily`, and the watcher ignores `desktop.ini` and `Thumbs.db`. The scripts live inside
   the synced folder, so one patch reaches every machine that works it.
+- **A deposited or adapted `gen_readmes.py` whose `parse_dates()` reads two-digit years as
+  `2000 + yy` inside a 05–30 window (v6.8.0; every generator deposited before it).** Such a
+  generator drops every 1990s name, every 1980s name, and anything past 2030 before the century is
+  read, so a folder of 1990s material gets a guide with no date range or one computed from its few
+  later files. Offer the function's replacement **as a targeted edit, never a file swap** — the
+  folder's adapted `ROOTS`, thresholds, and conventions stay: the kit's century expression
+  (90–99 → 1900s, else 2000s), a floor of 1900 and a ceiling of today's year plus
+  `MAX_FUTURE_YEARS` (shipped at 10, the folder's own to set) in place of the windows, and a day
+  check on six- and eight-digit runs. The retained `Kit/` copy is replaced whole at the adopted
+  upgrade and needs nothing. Known population: the Archive precedent runs the generator this
+  script came from; large trees built since may.
+- **A deposited growth menu without the session duty check row (v6.8.0; every folder built before
+  it).** Add the row and the ladder rung as the current exemplar carries them, and offer the check
+  once, in one line, priced — *a read-only check at every session start*. Where adopted: deposit
+  `session_check.py` from this bundle's kit, adapted (its folder names; its `DUTIES`); the root
+  manual's one session-start line in place of its lines per duty; and move the duties the script
+  tests or reminds of — the watcher's run, the monthly check's trigger — out of the *Session
+  boundaries* section, which keeps the close-the-loop line and whatever no script can test. Where
+  a hard gate tracks the meta folder, sanction `_session_check/` in the same pass. A refusal leaves
+  the row in place; the menu re-offers when a prose-listed duty is found missed.
+- **The two owner-sent paragraphs without the delivery routes (v6.8.0; every folder built before
+  it).** A deposited growth menu's *Invent freely* paragraph and a deposited baseline's feedback
+  step both end at *which they email themselves*. Offer the targeted edit of each, never a file
+  swap: the menu paragraph gains the routes as the current exemplar carries them (a prefilled
+  email, a prefilled issue, `gh` where signed in, the file; every link title plus first paragraph,
+  the file carrying the whole; the composed-not-sent reminder line); the baseline's feedback step
+  and the feedback-email header gain their one sentence pointing at it. A draft already composed
+  and not yet sent gets its reminder line in the same pass.
+- **A deposited growth menu without the job-procedure row, and a root manual without the
+  repeated-jobs sentence (v6.8.0; every folder built before it).** The row reaches old menus
+  through the upgrade review's general rule (`DEPOSIT_SPEC.md` §10: any row the newer kit's menu
+  carries that the folder's lacks, offered once, priced). The root manual's *Maintenance* paragraph
+  gains the recognition sentence as a targeted addition — when asked for an output of a kind the
+  folder already holds, look in the meta folder's `Jobs/` for its procedure; none, and the second
+  time → offer to write one. Working files an earlier run left among the content are a filing
+  question for the owner, never moved unasked.
 - **A thread-master convention without the end-of-pass `threads` check (v6.7.0; every folder
   that took the row on v6.5.0 or v6.6.0).** The deposited rule freezes a thread when a filing pass
   finds it quiet, and no pass looks. Offer, as targeted edits: the `threads` mode in the folder's
@@ -87,9 +128,10 @@ delta never fights a convention the folder deliberately holds.
   freeze sentence removed.
 - **A session-flags register carrying the v6.3.0–v6.6.0 rules (v6.7.0).** Offer the current
   exemplar's wording: a session reads every Pending flag at session start and delivers only the
-  ones addressed to whoever is present; delivery means the headline is in the session's final
-  answer, and a firing is recorded only when it was; the stamp alone means the headline was given;
-  the *detected miss* sentence removed. **In every v6.6.0 baseline, register or not:** the
+  ones addressed to whoever is present; an interactive delivery counts when the headline is in the
+  session's final answer and an out-of-band delivery when the message was sent (the register's
+  rule 4), and a firing is recorded only when a delivery that counts happened; the stamp alone
+  means the headline was given; the *detected miss* sentence removed. **In every v6.6.0 baseline, register or not:** the
   feedback-milestone offer is made in the final answer and logged only when the final answer
   carried it. Existing stamps stand.
 - **The write-forward rule without its disposition test (v6.7.0; every folder built before it).**

@@ -94,7 +94,10 @@ belong on the status board and decisions in the decision log; a flag may point a
 replace them.
 
 **Where firing hangs.** On the session-start line of the root file's *Session boundaries* section,
-which names this register: the session reads it there, at session start, and delivers from it.
+which names this register — or, where the session duty check is adopted, on the check's reminder
+line for this register, written in the session-facing form (its text begins `session:`, so the
+session reads the register itself and the owner is never offered it), which that session-start
+line runs: the session reads it there, at session start, and delivers from it.
 
 ## Pending
 

@@ -32,12 +32,14 @@ silently; otherwise it runs and stamps. So repeated `--daily` calls across sessi
 no-ops after the first. A plain `check` ignores the stamp, always runs, and stamps too (the "any
 stray files?" on-demand path).
 
-**Behavioral trigger (lives in the root `CLAUDE.md`):** answer the first substantive request of the
-session first; then, at the end of that first reply, read `last_check`. If it is not today's date,
-**offer** to run `check --daily` — do not run it unprompted. Ask at most once per session; if
-declined, don't nag — the stamp advances only when the check actually runs, so a deferred day simply
-re-prompts next session. Nothing found → say nothing. Something found → mention it in a line or two,
-**still do the request**, then make the offer below.
+**Behavioral trigger (lives in the root `CLAUDE.md`), one of two, by what the folder adopted.**
+Where the session duty check is adopted, its `watcher` line runs `check --daily` at session start,
+and the four-option offer below applies to what it finds. Where only the watcher is adopted: answer
+the first substantive request of the session first; then, at the end of that first reply, read
+`last_check`. If it is not today's date, **offer** to run `check --daily` — do not run it
+unprompted. Ask at most once per session; if declined, don't nag — the stamp advances only when the
+check actually runs, so a deferred day simply re-prompts next session. Nothing found → say nothing.
+Something found → mention it in a line or two, **still do the request**, then make the offer below.
 
 ## The offer when drift is found (an offer, not an order; no-blame)
 

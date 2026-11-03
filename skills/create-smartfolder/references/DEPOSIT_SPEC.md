@@ -27,7 +27,10 @@ The root **`CLAUDE.md`** containing: what this SmartFolder is; the navigation pr
 rule; the freshness/precedence rules; the refresh and write-forward rules; the close-the-loop
 rules below; a grouped **Session boundaries** section (below); the conventions; a thin top-level
 orientation (the only thing the root enumerates — one line per chapter); a short maintenance note
-pointing to the maintenance procedures (the runbook, in most folders — see §4). Write prescriptive
+pointing to the maintenance procedures (the runbook, in most folders — see §4) and carrying the
+**repeated-jobs rule** — when asked for an output of a kind the folder already holds, look in the
+meta folder's `Jobs/` for its procedure and follow it; none, and this is the second time → offer to
+write one, the growth menu's job-procedure row (the kit's `Example_Job_Procedure.md`). Write prescriptive
 content dateless and present-tense; write descriptive content (orientation, state) with as-of
 dates. **A deposited rule states what to do.** Where it genuinely depends on a capability, name
 the capability as a **condition** and say what happens without it — never let a capability claim
@@ -79,19 +82,29 @@ below; the deposited wording cites that answer rather than restating it.
 machinery, if any, marks session start and session end. Wire **both bookends** to the answer —
 delivery of any person-addressed surface (the session-flags register, where adopted) hangs at
 session start; the close-the-loop pass hangs at session end. The answer is whatever the folder
-already runs: the integrity gate's session-start mode if it runs one, the change watcher's sweep
-if that is all it has, root-file prose alone if it runs nothing. A folder with no machinery gets
-no machinery — the floor answer is exactly the status quo. **The prompt's deposit is the root
-manual's *Session boundaries* section** — every boundary duty grouped in one place, one line per
-duty, each pointing at its owning procedure file: the integrity scan where one runs, delivery of
-the flags register where adopted, the monthly version check (its procedure lives in the deposited
-`VERSION_BASELINE.md`), and the close-the-loop pass. Triggers live here because the root manual
-is the one file guaranteed to be in context — a duty that depends on a session remembering to
-open some other file misses silently — while procedure detail stays in the files each line points
-to. Where the flags register is adopted, its trigger line notes that delivery is
-**identity-gated and non-blocking**: no established identity → announce addressees once and hold
-content, per the register's own rules. A duty adopted later, from the growth menu or otherwise,
-**adds a line to this section rather than a rule elsewhere.**
+already runs: the session duty check where adopted (the kit's `02_Advisory/session_check.py`,
+which runs the watcher as one duty where a manifest exists), the integrity gate's session-start
+mode if it runs one, the change watcher's sweep if that is all it has, root-file prose alone if it
+runs nothing. A folder with no machinery gets no machinery — the floor answer is exactly the
+status quo. **The prompt's deposit is the root manual's *Session boundaries* section** — every
+boundary duty grouped in one place, one line per duty, each pointing at its owning procedure file:
+the integrity scan where one runs, delivery of the flags register where adopted, the monthly
+version check (its procedure lives in the deposited `VERSION_BASELINE.md`), and the
+close-the-loop pass. Triggers live here because the root manual is the one file guaranteed to be
+in context — a duty that depends on a session remembering to open some other file misses silently
+— while procedure detail stays in the files each line points to. Where the flags register is
+adopted, its trigger line notes that delivery is **identity-gated and non-blocking**: no
+established identity → announce addressees once and hold content, per the register's own rules.
+**Where the session duty check is adopted, the duties a script can test or remind of move into
+its list** (`session_check.py --list` prints it; the version check's trigger and the watcher's run
+are lines there; a duty the session acts on itself — the flags register's reading, an integrity
+scan — is a reminder whose text begins `session:`, printed for the session and never offered to
+the owner), and the section keeps one line that runs the check, the close-the-loop line,
+and whatever no script can test at session start; the check's state directory (`_session_check/`
+in the meta folder) is a sanctioned write target where a hard gate tracks the meta folder, since
+the gate excludes only its own state files. A duty adopted later, from the growth menu or
+otherwise, **adds a line to this section — or to the check's list where the check is adopted —
+rather than a rule elsewhere.**
 
 ## 4. The maintenance procedures — a runbook by default
 
@@ -100,7 +113,18 @@ chapter-boundary rewrite (seal the arc, rewrite state-first — the *State Forwa
 `SKILL.md`'s *Write forward, not backward*), add a chapter, handle intake, close
 a task (local surfaces, then the distant list via each surface's own decay condition, then the
 root-files parity check where the dual profile applies), run the version-upgrade review (§10), and
-re-verify — everything maintenance needs without this skill. **Consolidated in a runbook by
+re-verify — everything maintenance needs without this skill. Where the session duty check is
+adopted, two more: **audit its duties** — every `AUDIT_EVERY` runs the check's report asks for a
+review, an offer and never a requirement; where the folder has a maintainer and other users,
+flagging it for the maintainer is a prominent option (a person-addressed flag in the flags register
+where one is adopted, otherwise a short note for the maintainer); per duty, how often it fired in
+the window, how often the finding was acted on (a streak of consecutive firings is evidence to
+inspect, not proof the owner ignored the duty — an inbox can empty and refill between checks),
+and what it costs; keep, retire, or demote (`session` → `monthly`),
+a retirement being one config line out and one decision entry; the upgrade review is a second
+audit moment — and **add a duty**: offer it with its price in the sentence (*this adds one check
+at every session start*), add the line, run `--list` to confirm, log the adoption; nothing is added
+silently. **Consolidated in a runbook by
 default.** A folder whose machinery already owns its procedures may instead distribute them
 beside that machinery, **recording the arrangement in the recorded profile** so Phase 6's check
 and every future session can find them; the default needs no recording beyond the runbook itself.
@@ -118,7 +142,12 @@ control machinery, allocated by different rules — of what this folder could gr
 trigger heuristics, implementation pointers into the retained kit (§7 — the artifact is the
 specification of what the surface is — never of what this folder's surface must be; the menu is
 only the index), the offer protocol, a considered-and-declined log, and the "invent freely" close
-carrying the invention-gated developer feedback offer. The deposited intake procedure (or the
+carrying the invention-gated developer feedback offer **and the delivery routes** for what the
+folder composes for its owner to send — the one home of the route menu (a prefilled email, a
+prefilled issue, `gh` where this session is signed in, or the file; every link opens with the
+title and the first paragraph, the file carries the whole text, the owner reads the final text
+first, nothing is sent by the folder's machinery); the version baseline's feedback step and §9
+point there. The deposited intake procedure (or the
 sweep flow where no inbox exists) gains one step: when a **concrete, named pattern** in the
 current filings suggests a missing surface, consult the menu and offer it in one line ("three
 filings this month touch the easement — want a tracker?"). The menu is for building from, not
@@ -173,7 +202,8 @@ exemplar carries the recorded fields, **the monthly version check complete** (bo
 URLs, the `Last checked: YYYY-MM` stamp, the throttle and evidence rules), and the
 feedback-milestone step with its offers log (§9) — so the deposit specifies the check and any
 ordinary session runs it from the folder alone, this skill nowhere in the loop. The root manual
-carries only the check's trigger line in *Session boundaries*. **"Any session" is scoped by the
+carries only the check's trigger — its *Session boundaries* line, or, where the session duty check
+is adopted, the check's `version` line, which says when the procedure is due. **"Any session" is scoped by the
 folder's agent-population profile:** single-agent → the trigger lives in `CLAUDE.md` and Claude
 sessions run the check; dual profile → every assistant reading either root twin sees the same
 trigger; a non-Claude assistant joining a single-agent folder's life later is a **dial change**,
@@ -196,8 +226,12 @@ meta home; opened first — it carries the statistics specification, the
 anonymization rules, and the definitions that make numbers comparable), and file it in the meta
 folder beside the recorded profile, dated and named unmistakably as a draft
 (`YYMMDD_Draft_FeedbackEmail.md`, opening line: *composed as an example for your review; nothing
-has been sent*). **The skill and its deposits never send anything; the owner reviews and sends.**
-The offer re-fires at 1, 3, and 12 months after build, then every 12 months thereafter — the
+has been sent*). **The skill and its deposits never send anything; the owner reads the final text
+and sends it** by one of the routes the deposited growth menu's *Invent freely* paragraph lists —
+a prefilled email, a prefilled issue, `gh` where this session is signed in, or the file itself —
+offered in that order, the ones this session can reach. Until it is sent, one dated reminder line
+in the session duty check's list says so; where the check is not adopted, the draft's line in the
+feedback-offers log reads *not yet sent*. The offer re-fires at 1, 3, and 12 months after build, then every 12 months thereafter — the
 schedule rides the deposited monthly version check, **evaluated at every check attempt,
 delivered or not** (an unreachable repository never silences a milestone; the network's answer
 is irrelevant to a birthday), and logged at each firing in the check's feedback-offers log (the
@@ -222,4 +256,7 @@ convention → only where it does not fight the folder's established tradition) 
 decisions, re-verify → re-stamp the baseline and, where a newer package is in hand, deposit it
 and retire the old artifact (staged, never deleted). **A newer skill is a newer opinion, not an
 authority over a folder already in use** — the recorded profile governs unless the owner says
-otherwise.
+otherwise. The review also **adds to the folder's deposited growth menu any row the newer kit's
+menu carries that the folder's lacks**, offers each once in one line, priced, and leaves the row
+in place on a refusal so its trigger can re-offer — and, where the session duty check is adopted,
+it is a second moment for the duty audit (§4).

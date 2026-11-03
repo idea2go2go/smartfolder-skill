@@ -51,21 +51,22 @@ The owner's drop-off for new items. When asked to process it, route each item to
 refresh that folder's `_Synthesis.md`. Clear items as they're filed.
 
 ## Session boundaries (the start-and-end duties, grouped — one line each; detail lives where the line points)
-- **Session start:** after answering the first substantive request, if `XX_META/_manifests/last_check`
-  isn't today's date, offer once to run `XX_META/smartfolder_watch.py check --daily` (detail:
-  *Change tracking*, below).
-- **Once a calendar month:** run the version check — procedure and `Last checked` stamp in
-  `XX_META/VERSION_BASELINE.md`. Current month already stamped → nothing to do.
-- **Before finishing:** close the loop (rules below).
+- **Session start:** run `python3 XX_META/session_check.py` — read-only, instant, silent when
+  nothing is due. It tests local duties only (each guide against its own folder; the duty list:
+  `session_check.py --list`). Act on session-facing lines yourself (run the version check, read
+  the register); carry owner-facing findings into this turn's final answer as one short optional
+  offer, or say in a few words that all is in order.
+- **Before finishing:** close the loop (rules below) — the distant surfaces are checked there,
+  never by the script.
 
-*A duty adopted later — a flags register, an integrity scan — adds one line here, never a rule
-elsewhere. Triggers live in this file because it is the one file guaranteed to be read; a duty
-parked anywhere else misses silently.*
+*A duty adopted later — a flags register, an integrity scan — adds one line to
+`session_check.py`'s list, never a rule here; only a duty no script can test at session start —
+the close-the-loop pass — keeps a line in this section.*
 
 ## Change tracking — a casual tripwire (non-blocking)
 A watcher (`XX_META/smartfolder_watch.py`) catches files added or changed directly (not via the
-inbox). It never gates; its session-start offer is the first line of *Session boundaries* above.
-Full procedure: `XX_META/Change_Tracking_Procedure.md`.
+inbox). It never gates; it runs as the duty check's `watcher` line, and when it finds drift the
+four-option offer in the procedure applies. Full procedure: `XX_META/Change_Tracking_Procedure.md`.
 
 ## Keeping live surfaces current (write forward, not backward — the State Forward discipline)
 - A live surface (the Hub, the `_Synthesis.md` of a system still in service) leads with the
@@ -103,10 +104,13 @@ Full procedure: `XX_META/Change_Tracking_Procedure.md`.
 - **House Systems** — HVAC, generator, well & water, security (each with a MASTER-seeded `_Synthesis.md`).
 - **Grounds** — garden, pond, fencing, equipment.
 - **Legal · Tax · Insurance** — ownership, coverage, filings.
-- **XX_META/** — method spec, recorded profile, change tracker, version baseline, runbook (owner can ignore).
+- **XX_META/** — method spec, recorded profile, session duty check, change tracker, version baseline, runbook, job procedures (owner can ignore).
 
 ## Maintenance
 Refresh a folder's `_Synthesis.md` (and its as-of date) when its files change; update the Hub when a
 vendor, due date, or secret location changes; update this orientation only if a top-level chapter
-changes. The design profile and full runbook live in `XX_META/` — future sessions should read the
-recorded profile there before adding or removing machinery.
+changes. Repeated jobs: when asked for an output of a kind this SmartFolder already holds — a
+second quarter's invoice reconciliation, this year's insurance summary — look in `XX_META/Jobs/`
+for its procedure and follow it; if there is none and this is the second time, offer to write one
+(the growth menu's job-procedure row). The design profile and full runbook live in `XX_META/` —
+future sessions should read the recorded profile there before adding or removing machinery.
